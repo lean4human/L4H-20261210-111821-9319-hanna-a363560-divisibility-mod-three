@@ -24,6 +24,30 @@
           "value": "将 $A(x)$ 的系数对 $3$ 取模后，正次数非零项的次数只能落在模 $7$ 的同一个剩余类中。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero belongs to the series and provides the constant coefficient. The conclusion begins at positive degrees and excludes every degree congruent to one, including degree one itself.",
+        "correspondence": {
+          "conclusion": "The integer three divides the degree-n coefficient of every such series at every index meeting the two conditions.",
+          "correspondence": "PowerSeries ℤ, constantCoeff, X, and coeff express the series, its normalization, the indeterminate, and ordinary coefficient extraction. The pinned generating_unique identifies the quantified series with the single series specified by the source.",
+          "definitions": "FORMULA defines the ordinary generating series by its integral coefficients and gives the cubic equation in item (3). OFFSET starts the coefficients at zero, and EXAMPLE specifies the initial term one.",
+          "hypotheses": "A is a formal power series over the integers, with constant coefficient one, satisfying the exact cubic equation. The index is positive and its remainder modulo seven differs from one.",
+          "reviewer": "site-review-64k0EtD1c3W0UFLfD5Oo4xXhrfB3BSGRK_cMP3HynmU",
+          "scope": "The source states one universal implication. The residue class one is excluded from the conclusion. The formulas and sample residues elsewhere in the entry supply context for this same conjecture.",
+          "source_statement": "OEIS A363560 COMMENTS item 2 states that each positive-index coefficient outside the class one modulo seven is zero modulo three. EXAMPLE, TERMS MODULO 3 repeats this conjecture."
+        },
+        "dependencies": "The frozen Target.lean imports Mathlib.RingTheory.PowerSeries.Basic. The separate proof cites the upstream generating_unique, the generatingSeries definition, coeff_mk, and hanna_conjecture at the pinned revision.",
+        "domains": "The coefficient ring is ℤ and the degree set is ℕ. Natural remainders modulo seven encode integer congruence at positive indices.",
+        "evidence": {
+          "audit_sha256": "ee100d2911eb8332d2467c27f47a9a7fe769634d8cc32b21b67229a90a857945",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e3a6351725dad186eced6161d8fe4c1f8d37f1e0ee5b4c505b609a809ce4a4dd"
+        },
+        "nonvacuity": "The pinned generating_equation witnesses the normalized integral series. Degree two satisfies both index conditions and appears as coefficient three in the OEIS expansion.",
+        "preparer": "site-publication-aea88ae8c0ac777aa507693de155140c7f86a7fd",
+        "reviewer": "site-review-64k0EtD1c3W0UFLfD5Oo4xXhrfB3BSGRK_cMP3HynmU",
+        "source_sha256": "dcbf8362297014a6e19aba460957dd6837dfe86a99e51003fa7f9d22449b6d7e",
+        "target_digest": "a952cdb9335e5a62d587fa549841045af6eb9a2603849d580c61ea35d4c92e2c"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "aea88ae8c0ac777aa507693de155140c7f86a7fd",
         "sha256": "dcbf8362297014a6e19aba460957dd6837dfe86a99e51003fa7f9d22449b6d7e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a952cdb9335e5a62d587fa549841045af6eb9a2603849d580c61ea35d4c92e2c"
     }
   }
