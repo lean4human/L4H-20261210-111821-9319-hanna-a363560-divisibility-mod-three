@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The series domain includes degree zero as in the OFFSET field, and the positivity filter applies to the later claim.",
+      "clause": "series-domain",
+      "conclusion": "The coefficient in the divisibility conclusion is taken from the same quantified integral series A.",
+      "definitions": "PowerSeries ℤ implements the ordinary series ring ℤ[[x]], with natural exponents and integral coefficients.",
+      "dependencies": "The frozen target obtains the series type from Mathlib. The separate solution uses the pinned uniqueness theorem to identify A.",
+      "hypotheses": "The subsequent constant-coefficient and cubic hypotheses select the normalized series named in the source.",
+      "nonvacuity": "The upstream generatingSeries has type PowerSeries ℤ, and generating_equation supplies both premises for it.",
+      "quantifiers": "The Lean universal binder ranges over every integer formal power series. Its hypotheses select the unique source series.",
+      "scope_and_credit": "FORMULA line 243 defines the ordinary series in Hanna’s OEIS entry. The upstream identification is a separate formalization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree zero supplies the value one for the normalization, and the subsequent positivity assumption excludes it from divisibility.",
+      "clause": "normalization",
+      "conclusion": "The normalization identifies the series to which the positive-degree integer divisibility statement applies.",
+      "definitions": "The scalar constantCoeff A is the degree-zero coefficient, displayed as a(0) in the frozen statement.",
+      "dependencies": "Mathlib provides constantCoeff. The pinned generating_unique takes this exact normalization as its first hypothesis after the series.",
+      "hypotheses": "Both texts require that the degree-zero coefficient is the integer one, as shown by the first term of the source expansion.",
+      "nonvacuity": "The displayed expansion starts at one, and generating_equation.1 certifies a normalized integral solution.",
+      "quantifiers": "The constant-coefficient hypothesis is imposed on each series A before the statement quantifies the coefficient index.",
+      "scope_and_credit": "OFFSET and EXAMPLE in Hanna’s entry anchor the normalization. The upstream proof establishes the corresponding Lean premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The right-hand summand multiplied by X has zero constant term, consistent with the normalization A(0) = 1.",
+      "clause": "cubic-equation",
+      "conclusion": "Divisibility is the conclusion after the cubic and normalization hypotheses have both been supplied.",
+      "definitions": "Lean X is the indeterminate x. The exponents on A are three on the left and one, two, and nine in the sum on the right.",
+      "dependencies": "The frozen target uses Mathlib power series operations. The same equation is the second premise of the pinned generating_unique.",
+      "hypotheses": "The displayed sum is multiplied by x as a whole and added to one, matching the equality assumed by the Lean implication.",
+      "nonvacuity": "The upstream generating_equation.2 supplies the exact required equality for its normalized integral series.",
+      "quantifiers": "Each A in the series domain is tested against one equality of entire formal power series before any index is chosen.",
+      "scope_and_credit": "The equality is FORMULA (3) in Hanna’s entry. TrureTuring supplies the formal identity and uniqueness for its constructed series.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Extraction is defined at degree zero, where it returns the constant term. The conclusion uses it at positive degrees only.",
+      "clause": "coefficient-extraction",
+      "conclusion": "The target asks for integer divisibility of this extracted coefficient at the same index specified in the source.",
+      "definitions": "The notation [x^n]A(x) extracts the ordinary coefficient and corresponds directly to coeff n A in Lean.",
+      "dependencies": "Mathlib provides coeff and coeff_mk, which identifies the upstream generatingSeries coefficient with its integer sequence value.",
+      "hypotheses": "The coefficient function is determined by A under the two stated series hypotheses, so no independent sequence is quantified.",
+      "nonvacuity": "The example shows the coefficient at degree two as three, giving a concrete instance in the quantified index range.",
+      "quantifiers": "The coefficient operator is applied at the same natural degree n selected by the universal index binder.",
+      "scope_and_credit": "Hanna gives ordinary generating coefficients in FORMULA and EXAMPLE. The coefficient rewrite belongs to the Lean citation bridge.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positivity condition removes zero, and the remainder condition removes one, eight, and every subsequent index in that class.",
+      "clause": "index-conditions",
+      "conclusion": "Integer divisibility is required for every index satisfying both premises of the implication.",
+      "definitions": "For a natural index, n % 7 is its remainder modulo seven and n % 7 ≠ 1 expresses the stated noncongruence.",
+      "dependencies": "The pinned hanna_conjecture takes the same natural index, positivity proof, and remainder exclusion.",
+      "hypotheses": "The source requires n > 0 and excludes n congruent to one modulo seven. Both conditions appear as Lean premises.",
+      "nonvacuity": "Degree two is positive and has remainder two modulo seven. Every positive multiple of seven is also in scope.",
+      "quantifiers": "The binder is universal over n : ℕ and the two implications retain exactly the positive indices outside residue one.",
+      "scope_and_credit": "The index filters come from Hanna’s COMMENTS item 2. The sample residues in the excluded class state no additional obligation.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant coefficient and indices of remainder one are outside the claim, and the source lists some zero residues in that class.",
+      "clause": "integer-divisibility",
+      "conclusion": "The implication asserts divisibility by three outside the designated class. This is exactly the direction stated by the conjecture.",
+      "definitions": "Since coeff n A has type ℤ, the relation (3 : ℤ) ∣ coeff n A is equivalent to the coefficient being zero modulo three.",
+      "dependencies": "The pinned hanna_conjecture supplies integer divisibility after generating_unique and coeff_mk identify the coefficient.",
+      "hypotheses": "The conclusion follows under the normalization, cubic equality, positivity, and remainder exclusion, with no additional hypotheses.",
+      "nonvacuity": "The finite example a(2) = 3 illustrates a covered case, while the formula of the theorem applies to all covered indices.",
+      "quantifiers": "The conclusion holds for each normalized integral solution and every natural index satisfying the two source restrictions.",
+      "scope_and_credit": "Hanna posed the divisibility assertion in OEIS A363560. TrureTuring later proved that assertion in the fixed Lean declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e3a6351725dad186eced6161d8fe4c1f8d37f1e0ee5b4c505b609a809ce4a4dd",
+  "repository": "lean4human/L4H-20261210-111821-9319-hanna-a363560-divisibility-mod-three",
+  "reviewer_operation": "site-review-64k0EtD1c3W0UFLfD5Oo4xXhrfB3BSGRK_cMP3HynmU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README matches the single conjecture in OEIS A363560 COMMENTS item 2, repeated in EXAMPLE under TERMS MODULO 3. The entry’s OFFSET, FORMULA and EXAMPLE identify the normalized integral ordinary generating series and its exact cubic equation. The six clauses cover the coefficient domain, normalization, equation, coefficient extraction, index restrictions and divisibility. The fixed upstream existence and uniqueness declarations identify the universalized Lean statement with the source’s single series. The sample residues in the excluded class and the alternate formulas do not present an additional conjecture.",
+  "source_digest": "dcbf8362297014a6e19aba460957dd6837dfe86a99e51003fa7f9d22449b6d7e",
+  "target_id": "proposition"
+}

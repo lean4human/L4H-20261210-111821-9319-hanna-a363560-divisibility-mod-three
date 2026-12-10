@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the formal power series",
+      "id": "series-domain",
+      "lean_fragment": "∀ (A : PowerSeries ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "with $a(0)=1$",
+      "id": "normalization",
+      "lean_fragment": "constantCoeff A = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A(x)^3=1+x\\bigl(A(x)+A(x)^2+A(x)^9\\bigr).",
+      "id": "cubic-equation",
+      "lean_fragment": "A ^ 3 = 1 + X * (A + A ^ 2 + A ^ 9)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The coefficients $a(n)=[x^n]A(x)$ are ordinary formal power series coefficients.",
+      "id": "coefficient-extraction",
+      "lean_fragment": "coeff n A",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every positive integer $n$ with $n\\not\\equiv 1\\pmod{7}$.",
+      "id": "index-conditions",
+      "lean_fragment": "∀ (n : ℕ), 0 < n → n % 7 ≠ 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that $3\\mid a(n)$",
+      "id": "integer-divisibility",
+      "lean_fragment": "(3 : ℤ) ∣ coeff n A",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-aea88ae8c0ac777aa507693de155140c7f86a7fd",
+  "reading": {
+    "en": {
+      "contribution": "The fixed target formalizes the conjecture using ordinary integral power series. The reviewed proof adapter identifies every normalized solution with the pinned upstream series and invokes the upstream divisibility theorem.",
+      "credit": "Paul D. Hanna states the conjecture in OEIS A363560, whose entry is dated August 12, 2023. The subsequent Lean proof is credited to TrureTuring at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The OEIS entry asks whether the reduction modulo three of the normalized cubic series has positive-degree support confined to degrees congruent to one modulo seven.",
+      "statement": "Let $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ be the formal power series with $a(0)=1$ satisfying\n\n$$\nA(x)^3=1+x\\bigl(A(x)+A(x)^2+A(x)^9\\bigr).\n$$\n\nProve that $3\\mid a(n)$ for every positive integer $n$ with $n\\not\\equiv 1\\pmod{7}$.",
+      "title": "Hanna’s divisibility-by-three conjecture for OEIS A363560"
+    },
+    "zh": {
+      "contribution": "冻结目标用整数系数的普通形式幂级数表达原猜想。解答引用固定上游的唯一性声明识别任意规范化解，再应用其整除定理。",
+      "credit": "猜想见 Paul D. Hanna 的 OEIS A363560，条目日期为 2023 年 8 月 12 日。后续 Lean 证明归于固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 的 TrureTuring。",
+      "motivation": "OEIS 条目提出，在将规范化三次方程的形式幂级数对三取模后，系数非零的正次数是否只能落在模七余一的剩余类。",
+      "statement": "设 $A(x)=\\sum_{n\\ge 0}a(n)x^n\\in\\mathbb{Z}[[x]]$ 为满足 $a(0)=1$ 及下列方程的形式幂级数：\n\n$$\nA(x)^3=1+x\\bigl(A(x)+A(x)^2+A(x)^9\\bigr).\n$$\n\n证明每个满足 $n\\not\\equiv 1\\pmod{7}$ 的正整数 $n$ 都有 $3\\mid a(n)$。",
+      "title": "Hanna 关于 OEIS A363560 的系数被 3 整除猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-111821-9319-hanna-a363560-divisibility-mod-three",
+  "review_scope": {
+    "boundary_cases": "Index zero belongs to the series and provides the constant coefficient. The conclusion begins at positive degrees and excludes every degree congruent to one, including degree one itself.",
+    "correspondence": {
+      "conclusion": "The integer three divides the degree-n coefficient of every such series at every index meeting the two conditions.",
+      "correspondence": "PowerSeries ℤ, constantCoeff, X, and coeff express the series, its normalization, the indeterminate, and ordinary coefficient extraction. The pinned generating_unique identifies the quantified series with the single series specified by the source.",
+      "definitions": "FORMULA defines the ordinary generating series by its integral coefficients and gives the cubic equation in item (3). OFFSET starts the coefficients at zero, and EXAMPLE specifies the initial term one.",
+      "hypotheses": "A is a formal power series over the integers, with constant coefficient one, satisfying the exact cubic equation. The index is positive and its remainder modulo seven differs from one.",
+      "reviewer": "site-review-64k0EtD1c3W0UFLfD5Oo4xXhrfB3BSGRK_cMP3HynmU",
+      "scope": "The source states one universal implication. The residue class one is excluded from the conclusion. The formulas and sample residues elsewhere in the entry supply context for this same conjecture.",
+      "source_statement": "OEIS A363560 COMMENTS item 2 states that each positive-index coefficient outside the class one modulo seven is zero modulo three. EXAMPLE, TERMS MODULO 3 repeats this conjecture."
+    },
+    "dependencies": "The frozen Target.lean imports Mathlib.RingTheory.PowerSeries.Basic. The separate proof cites the upstream generating_unique, the generatingSeries definition, coeff_mk, and hanna_conjecture at the pinned revision.",
+    "domains": "The coefficient ring is ℤ and the degree set is ℕ. Natural remainders modulo seven encode integer congruence at positive indices.",
+    "nonvacuity": "The pinned generating_equation witnesses the normalized integral series. Degree two satisfies both index conditions and appears as coefficient three in the OEIS expansion.",
+    "preparer": "site-publication-aea88ae8c0ac777aa507693de155140c7f86a7fd",
+    "reviewer": "site-review-64k0EtD1c3W0UFLfD5Oo4xXhrfB3BSGRK_cMP3HynmU",
+    "source_sha256": "dcbf8362297014a6e19aba460957dd6837dfe86a99e51003fa7f9d22449b6d7e",
+    "target_digest": "a952cdb9335e5a62d587fa549841045af6eb9a2603849d580c61ea35d4c92e2c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "A363560, second COMMENTS item, “Conjecture: a(n) == 0 (mod 3) for n > 0 except when n == 1 (mod 7).” (archived HTML line 202). The entry name and FORMULA (3) give the cubic equation. OFFSET and the EXAMPLE expansion give the initial index and a(0) = 1.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna’s OEIS entry states the conjecture. The pinned TrureTuring formalization constructs the normalized integral series, proves its uniqueness, and establishes divisibility by three for every positive index outside the residue class 1 modulo 7.",
+    "revision": "aea88ae8c0ac777aa507693de155140c7f86a7fd",
+    "sha256": "dcbf8362297014a6e19aba460957dd6837dfe86a99e51003fa7f9d22449b6d7e"
+  },
+  "source_digest": "dcbf8362297014a6e19aba460957dd6837dfe86a99e51003fa7f9d22449b6d7e",
+  "sources": {
+    "README.md": {
+      "sha256": "dcbf8362297014a6e19aba460957dd6837dfe86a99e51003fa7f9d22449b6d7e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Basic\n\nopen PowerSeries\n\n/-- Hanna's divisibility conjecture for the normalized series in OEIS A363560. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (A : PowerSeries ℤ), constantCoeff A = 1 →\n    A ^ 3 = 1 + X * (A + A ^ 2 + A ^ 9) →\n    ∀ (n : ℕ), 0 < n → n % 7 ≠ 1 → (3 : ℤ) ∣ coeff n A\n",
+    "state": "preparing",
+    "target_digest": "a952cdb9335e5a62d587fa549841045af6eb9a2603849d580c61ea35d4c92e2c"
+  },
+  "target_id": "proposition"
+}
